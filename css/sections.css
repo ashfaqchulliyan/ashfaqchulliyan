@@ -1,0 +1,85 @@
+/* ===== sections.css: about, Frappe, work, stack, contact ===== */
+.band{background:var(--paper);padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--mist)}
+.head{display:grid;grid-template-columns:repeat(12,1fr);gap:16px 24px;margin-bottom:clamp(32px,5vw,64px)}
+.head h2{grid-column:1/8;font-size:clamp(2.4rem,5.5vw,4.5rem);line-height:1;letter-spacing:-.03em;font-weight:500}
+.head p{grid-column:8/13;align-self:end;color:var(--stone);font-size:1.15rem;line-height:1.35;max-width:40ch}
+
+/* slots for your images: drop a file in /images with the name shown */
+.slot{position:relative;display:grid;place-items:center;aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#ececec 0 10px,#f4f4f4 10px 20px);border:1px solid var(--mist);overflow:hidden;color:var(--stone);font-size:13px}
+.slot::after{content:attr(data-file)}
+.slot img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;background:var(--paper)}
+.slot.tall{aspect-ratio:4/5}
+
+/* about: poster style, dark, huge name */
+.brut{background:#161616 url(../images/portrait-bg.webp) 0 0/461px auto repeat;color:var(--fog);border-top:0;padding:clamp(76px,7vw,100px) 0 0;overflow:hidden}
+.brut::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 7 0 0 0 -4.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;pointer-events:none}
+.brut .wrap{position:relative;max-width:none;padding:0 clamp(14px,2vw,28px)}
+.credits{position:relative;z-index:3;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:clamp(14px,2vw,26px);text-transform:uppercase;font-size:11px;line-height:1.25;letter-spacing:.005em}
+.credits .tag{grid-column:1/6;max-width:44ch;margin-top:auto}
+.credits .by{grid-column:7/13;text-align:right}
+.credits .fine{color:var(--fog)}
+.credits .big{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;margin:6px 0 8px;letter-spacing:0}
+.title{position:relative;z-index:1;display:table;white-space:nowrap;font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.8;letter-spacing:-.005em;color:var(--fog);padding:.04em 0 .02em}
+.title span{display:inline}
+.title span:first-child{margin-right:.2em}
+/* the name sits behind his head; the text fades over his lower half. No gaps: everything overlaps */
+.cut{position:relative;z-index:2;display:block;width:42vw;min-width:min(100%,420px);height:auto;margin:-9.5vw auto 0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 52%,transparent 92%);mask-image:linear-gradient(#000 52%,transparent 92%)}
+.aboutgrid{position:relative;z-index:3;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:-22vw;padding-bottom:clamp(48px,7vw,100px);text-shadow:0 0 16px rgba(22,22,22,.85)}
+.aboutgrid .txt{grid-column:1/7}
+.aboutgrid .txt p{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.35;max-width:48ch}
+.aboutgrid .txt p+p{margin-top:16px;color:var(--ash)}
+.facts{grid-column:8/13;margin:0;border-top:1px solid rgba(255,255,255,.18)}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.facts dt{color:var(--ash)}.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.facts a{color:var(--fog);text-decoration:none;border-bottom:1px solid rgba(241,241,241,.4)}
+@media (max-width:900px){.credits .tag,.credits .by{grid-column:1/-1;text-align:left}.aboutgrid .txt,.facts{grid-column:1/-1}}
+@media (max-width:700px){.title span{display:table;margin:0 !important}}
+@media (max-width:900px){.cut{width:min(100%,560px);margin:-10vw auto 0;-webkit-mask-image:linear-gradient(#000 60%,transparent 100%);mask-image:linear-gradient(#000 60%,transparent 100%)}.aboutgrid{margin-top:-16vw}}
+@media (max-width:700px){.brut{background-size:300px auto}}
+@media (max-width:480px){.facts div{grid-template-columns:84px 1fr;gap:10px}}
+
+/* frappe */
+.skills{margin:0}
+.skills div{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--mist)}
+.skills div:last-child{border-bottom:1px solid var(--mist)}
+.skills dt{grid-column:1/5;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+.skills dd{grid-column:5/13;margin:0;color:var(--stone);font-size:1.1rem;line-height:1.4;max-width:60ch}
+
+/* stack + contact */
+.stack{background:var(--paper);height:70vh;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden;border-top:1px solid var(--mist)}
+.row{display:flex;gap:.45em;white-space:nowrap;font-size:clamp(4rem,13vw,12rem);font-family:var(--disp);text-transform:uppercase;font-weight:300;line-height:.8;color:var(--graphite);will-change:transform}
+.row b{font-weight:800}.row em{font-style:normal;font-family:var(--mono);font-size:.1em;color:var(--ember);align-self:center}
+.contact{background:var(--onyx);color:var(--fog);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0}
+.contact h2{font-size:clamp(5.4rem,26vw,25rem);line-height:.8;margin-bottom:clamp(28px,4vw,52px)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--fog);color:var(--onyx);text-decoration:none;padding:10px 18px;border-radius:9999px;font-size:21px;letter-spacing:-.02em;transition:background .4s var(--ease),transform .4s var(--ease)}
+.cta:hover,.cta:focus-visible{background:#fff;transform:translateY(-3px);outline:none}
+.contact .mono{color:var(--ash);margin-top:22px}.contact .mono{color:var(--ash)}
+@media (max-width:900px){.head h2,.head p{grid-column:1/-1}.skills dt,.skills dd{grid-column:1/-1}.skills div{gap:8px}}
+@media (max-width:480px){.cta{font-size:18px;padding:10px 16px;white-space:normal}.links{gap:10px 22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.links{list-style:none;padding:0;margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.links a{color:var(--fog);text-decoration:none;border-bottom:1px solid rgba(241,241,241,.35);padding-bottom:2px;transition:border-color .3s var(--ease)}
+.links a:hover,.links a:focus-visible{border-color:var(--ember);outline:none}
+
+
+/* About motion (classes are added by js/about.js, so without JS everything just shows) */
+.brut.anim .title{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease)}
+.brut.anim .cut{opacity:0;scale:1.07;transition:opacity 1s var(--ease) .25s,scale 1.6s var(--ease) .25s}
+.brut.anim .txt p,.brut.anim .facts div{opacity:0;translate:0 22px;transition:opacity .7s var(--ease),translate .7s var(--ease);transition-delay:calc(var(--i)*80ms + .35s)}
+.brut.anim.in .title{clip-path:inset(-10% -5% -20% -5%)}
+.brut.anim.in .cut{opacity:1;scale:1}
+.brut.anim.in .txt p,.brut.anim.in .facts div{opacity:1;translate:0 0}
+
+/* no dark line between the statement and the Frappe section: the statement ends light underneath */
+.stmt{background:linear-gradient(#161616 calc(100% - 100px),var(--paper) calc(100% - 100px))}
+#frappe{border-top:0}
+
+/* no divider between the Frappe section and Selected work */
+#work{border-top:0}
+
+/* phone motion (classes added by js/mobile.js) */
+@media (max-width:639px){
+  .rise{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .7s var(--ease),scale .2s var(--ease)}
+  .rise.seen{opacity:1;translate:0 0}
+  .arrow:active,.cta:active,.pill:active{scale:.94}
+}

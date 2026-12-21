@@ -1,0 +1,27 @@
+/* ===== base.css: colours, type, nav. Change colours in :root ===== */
+:root{--onyx:#161616;--graphite:#3c3a3e;--stone:#7b7a7c;--ash:#a2a2a2;--mist:#c9c7cc;--fog:#f1f1f1;--paper:#f8f8f8;--white:#fff;--ember:#8a898e;
+--ease:cubic-bezier(.32,.72,0,1);--disp:"Big Shoulders Display","Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--fade:linear-gradient(180deg,#c4c3c7 0%,#a2a1a6 45%,#66656a 100%);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--graphite);font-family:var(--sans);font-weight:500;letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-size:13px;font-weight:500}
+a{color:inherit}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);flex:none}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(clamp(14px,3vw,36px),env(safe-area-inset-right,0px)) 0 max(clamp(14px,3vw,36px),env(safe-area-inset-left,0px));--c:var(--fog);--b:rgba(255,255,255,.15)}
+.nav.lt{--c:var(--onyx);--b:rgba(22,22,22,.28)}
+.nav nav{display:flex;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--b);border-radius:9999px;color:var(--c);text-decoration:none;font-size:14px;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.pill:hover,.pill:focus-visible{border-color:var(--ember);outline:none}
+section{position:relative}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.disp{font-family:var(--disp);text-transform:uppercase;font-weight:500;letter-spacing:-.01em}
+.c{display:inline-block;line-height:.9;padding:.03em 0;font-variation-settings:"wght" 500;background:var(--fade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{display:inline-block;white-space:nowrap}
+.ln{display:block}.ln+.ln{margin-top:-.1em}
+
+@media (max-width:680px){.nav nav{display:none}}
+@media (max-width:420px){.pill{padding:6px 10px;font-size:13px}}
+.soc{display:flex;gap:6px}
+@media (max-width:680px){.soc a:not(.keep){display:none}}
